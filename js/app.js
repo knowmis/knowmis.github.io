@@ -18,18 +18,18 @@
     'hero.lead': 'KnowMIS, laboratorio di Knowledge Management and Information Systems dell’Università degli Studi di Salerno, studia come persone, organizzazioni e sistemi intelligenti trasformano la situation awareness in decisioni efficaci.',
     'hero.cta1': 'Collabora con il laboratorio', 'hero.cta2': 'Scopri la ricerca',
     'sa.h2': 'La Situation Awareness è il punto da cui nascono le buone decisioni.',
-    'sa.p': 'Un tema centrale di KnowMIS: rendere interpretabili gli ambienti complessi, perché persone e sistemi decidano meglio. Una scena, il Golfo di Salerno, a tre risoluzioni: percepire, comprendere, proiettare.',
+    'sa.p': 'Un tema centrale di KnowMIS: rendere interpretabili gli ambienti complessi, perché persone e sistemi decidano meglio, insieme. Lavoriamo con l’essere umano nel ciclo (human-in-the-loop): i sistemi intelligenti supportano il giudizio umano, non lo sostituiscono. Una scena, il Golfo di Salerno, in tre passi: percepire, comprendere, proiettare.',
     'hero.dir': 'Responsabile scientifico', 'hero.dir2': 'Coordinatore', 'join.contact': 'Per mettersi in contatto, usa le pagine della rubrica UniSA dei responsabili del laboratorio:',
     'top.arch': 'Architetture decisionali adattive', 'top.group': 'Decisioni di gruppo', 'top.fuzzy': 'Logica fuzzy', 'top.coll': 'Percezione collettiva', 'top.bi': 'Business intelligence e analytics', 'groups.dss.topics': 'Temi',
     'act1.h': 'Percepire', 'act1.p': 'Reti di sensori ed elaborazione dei dati raccolgono ciò che un ambiente emette e trasformano flussi grezzi in segnali degni di attenzione.',
     'act1.canvas': 'Una scena costiera resa con tessere di mosaico molto grandi',
     'act2.h': 'Comprendere', 'act2.p': 'Modelli cognitivi e computazionali delle situazioni, con ragionamento e visualizzazione che danno significato ai segnali.',
-    'act2.canvas': 'La stessa scena costiera con tessere medie: si distinguono sole, mare, colline e case',
-    'act3.h': 'Proiettare', 'act3.p': 'Il Granular Computing for Cognitive Situation Management supporta previsione e decisione.',
-    'act3.canvas': 'La scena costiera con tessere fini, una barca sull’acqua e case sulla collina',
+    'act2.canvas': 'La stessa scena costiera con tessere fini: una barca sull’acqua, il sole, le case sulla collina',
+    'act3.h': 'Proiettare', 'act3.p': 'Anticipare come evolverà una situazione, perché le persone possano decidere e agire in tempo.',
+    'act3.canvas': 'La stessa scena con la rotta prevista della barca tracciata sull’acqua, fino alla posizione che raggiungerà vicino al porto',
     'groups.h2': 'Due gruppi di ricerca, una sola domanda.',
     'groups.sa.name': 'Situation Awareness', 'groups.sa.dir': 'Direzione scientifica: prof. Giuseppe D’Aniello',
-    'groups.sa.p': 'Modellazione cognitiva e computazionale delle situazioni; reti di sensori ed elaborazione dei dati; ragionamento e comprensione delle situazioni; visualizzazione e analisi delle situazioni. Basata su Granular Computing, IA, Computational Intelligence, scienze cognitive e Human Factors.',
+    'groups.sa.p': 'Come persone e sistemi intelligenti percepiscono, comprendono e anticipano le situazioni, dalla raccolta dei dati al ragionamento e alla visualizzazione. Con contributi da Intelligenza Artificiale, Computational Intelligence, Data Fusion, scienze cognitive e Human Factors.',
     'groups.sa.domains': 'Ambiti applicativi',
     'dom.city': 'Smart City', 'dom.log': 'Logistica', 'dom.edu': 'E-Learning', 'dom.sec': 'Safety & Security', 'dom.ent': 'Imprese',
     'groups.dss.name': 'Decision Support Systems', 'groups.dss.dir': 'Direzione scientifica: prof. Matteo Gaeta',
@@ -116,7 +116,7 @@
   function buildHeroField(cols, rows, logo) {
     var rgb = new Uint8Array(cols * rows * 3);
     var maxW = cols * (cols < 90 ? 0.92 : 0.8), maxH = rows * 0.8;
-    var lw = Math.min(maxW, maxH * 3), lh = lw / 3;
+    var ar = logo.w / logo.h, lw = Math.min(maxW, maxH * ar), lh = lw / ar;
     var x0 = (cols - lw) / 2, y0 = (rows - lh) / 2;
     for (var j = 0; j < rows; j++) {
       for (var i = 0; i < cols; i++) {
@@ -191,7 +191,7 @@
   heroCanvas.addEventListener('pointerleave', function () { hero.setPointer(null, null, 0); });
 
   /* ---------- Gulf of Salerno scene ---------- */
-  function drawScene(cols, rows) {
+  function drawScene(cols, rows, project) {
     var c = document.createElement('canvas');
     c.width = cols; c.height = rows;
     var g = c.getContext('2d', { willReadFrequently: true });
@@ -232,6 +232,22 @@
     var bx2 = W * 0.4, by2 = H * 0.78;
     g.fillStyle = '#efe6d2'; g.beginPath(); g.moveTo(bx2, by2 - H * 0.2); g.lineTo(bx2 + W * 0.09, by2 - H * 0.02); g.lineTo(bx2, by2 - H * 0.02); g.fill();
     g.fillStyle = '#c8553d'; g.beginPath(); g.moveTo(bx2 - W * 0.04, by2); g.lineTo(bx2 + W * 0.11, by2); g.lineTo(bx2 + W * 0.08, by2 + H * 0.05); g.lineTo(bx2 - W * 0.01, by2 + H * 0.05); g.fill();
+    // projection: where the boat is heading (toward the harbour below the town), and where it will be
+    if (project) {
+      var sx = bx2 - W * 0.06, sy = by2 + H * 0.02, ex = W * 0.14, ey = H * 0.74;
+      var cx = W * 0.28, cy = H * 0.92, n = 6, dot = Math.max(3, W / 40);
+      g.fillStyle = '#e3a72f';
+      for (var t = 1; t < n; t++) {
+        var u = t / n, px = (1 - u) * (1 - u) * sx + 2 * (1 - u) * u * cx + u * u * ex;
+        var py = (1 - u) * (1 - u) * sy + 2 * (1 - u) * u * cy + u * u * ey;
+        g.fillRect(px - dot / 2, py - dot / 2, dot, dot);
+      }
+      // ghost boat at the projected position, smaller (farther away) and pale
+      var k2 = 0.85, gx = ex - W * 0.07 * k2, gy = ey;
+      g.fillStyle = '#b9d0ea';
+      g.beginPath(); g.moveTo(gx, gy - H * 0.2 * k2); g.lineTo(gx + W * 0.09 * k2, gy - H * 0.02 * k2); g.lineTo(gx, gy - H * 0.02 * k2); g.fill();
+      g.beginPath(); g.moveTo(gx - W * 0.04 * k2, gy); g.lineTo(gx + W * 0.11 * k2, gy); g.lineTo(gx + W * 0.08 * k2, gy + H * 0.05 * k2); g.lineTo(gx - W * 0.01 * k2, gy + H * 0.05 * k2); g.fill();
+    }
     var d = g.getImageData(0, 0, cols, rows).data, rgb = new Uint8Array(cols * rows * 3);
     for (var p = 0, q = 0; p < d.length; p += 4, q += 3) { rgb[q] = d[p]; rgb[q + 1] = d[p + 1]; rgb[q + 2] = d[p + 2]; }
     return { cols: cols, rows: rows, rgb: rgb };
@@ -245,14 +261,14 @@
       var W = c.parentElement.clientWidth > 900 ? c.getBoundingClientRect().width || 560 : c.parentElement.clientWidth;
       W = Math.max(240, Math.floor(c.clientWidth || W));
       var H = Math.round(W * 0.74), cell = 4;
-      var final = [10, 5, 2][idx];
+      var final = [10, 2, 2][idx];
       var cols = Math.floor(W / cell), rows = Math.floor(H / cell);
       cols -= cols % 10; rows -= rows % 10; // whole tiles at every resting resolution, equal heights
       sizeCanvas(c, cols * cell, rows * cell, dpr);
       c.style.width = cols * cell + 'px';
       // each act ends at its own resolution; earlier stops are coarser steps toward it
       var stops = [final * 3, final * 2, final];
-      var m = new Mosaic(c, drawScene(cols, rows), stops, { cell: cell, dpr: dpr, reduced: reduced });
+      var m = new Mosaic(c, drawScene(cols, rows, idx === 2), stops, { cell: cell, dpr: dpr, reduced: reduced });
       m.setStop(reduced ? 2 : 0, false);
       acts[idx] = { m: m, done: reduced };
     });

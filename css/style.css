@@ -56,8 +56,8 @@ p { margin: 0; max-width: 65ch; text-wrap: pretty; }
 
 /* header */
 .top { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 24px; padding: 14px var(--gutter); }
-.brand img { height: 44px; width: auto; }
-.foot img.on-light, .foot img.on-dark { height: 56px; }
+.brand img { height: 30px; width: auto; }
+.foot img.on-light, .foot img.on-dark { height: 38px; }
 .nav { display: flex; gap: clamp(14px, 2.4vw, 34px); justify-content: center; font-weight: 500; font-size: 0.95rem; }
 .nav a { text-decoration: none; padding: 6px 0; border-bottom: 2px solid transparent; transition: border-color 0.25s var(--ease); }
 .nav a:hover { border-bottom-color: var(--accent-line); }
